@@ -2,20 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>School Voice Assistant — Circulars &amp; Daily News</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>School Voice Assistant — Circulars & Daily News</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .scrollbar-thin::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     .scrollbar-thin::-webkit-scrollbar-thumb {
       background-color: #cbd5e1;
       border-radius: 9999px;
+    }
+    /* Listening pulse animation */
+    @keyframes pulse-mic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+    }
+    .listening {
+      animation: pulse-mic 1.4s infinite;
+      background-color: #4f46e5 !important;
+      color: white !important;
+      border-color: #4f46e5 !important;
     }
   </style>
 </head>
@@ -30,13 +41,13 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-semibold text-slate-900 leading-tight">School Voice Assistant</h1>
-          <p class="text-xs text-slate-500">Incoming Circulars &amp; Daily News · Voice Replies</p>
+          <p class="text-xs text-slate-500">Circulars • Daily News • Voice Replies</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Language Toggle (English / Tamil) -->
-        <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language">
+        <!-- Language Toggle -->
+        <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200" role="group">
           <button id="btn-lang-en" type="button"
             class="px-2.5 py-1 text-xs font-medium rounded-md transition bg-white text-slate-900 shadow-sm">
             EN
@@ -51,94 +62,105 @@
         <button id="btn-toggle-voice" type="button"
           class="px-3 py-1.5 text-xs font-medium rounded-lg border transition flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border-emerald-200">
           <span id="voice-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="voice-status-label">Voice Reply: ON</span>
+          <span id="voice-status-label">Voice: ON</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main: Single Centered Chat Card -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 sm:py-6 flex flex-col">
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col flex-1 min-h-[520px] max-h-[680px] overflow-hidden">
+  <!-- Main Chat -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-4 py-4 flex flex-col">
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col flex-1 min-h-[520px] max-h-[75vh] overflow-hidden">
 
       <!-- Quick Prompts -->
-      <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto scrollbar-thin">
-        <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider shrink-0 mr-1">Ask:</span>
+      <div class="px-3 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto scrollbar-thin">
+        <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider shrink-0">Ask:</span>
         <button type="button" class="quick-ask shrink-0 text-xs bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 rounded-full px-2.5 py-1 transition"
-          data-q="When is Maths Half-Yearly exam for Class 9?">Class 9 Maths Exam?</button>
+          data-q="What is today's news?">Today's News</button>
         <button type="button" class="quick-ask shrink-0 text-xs bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 rounded-full px-2.5 py-1 transition"
-          data-q="What is today's news?">Today's News?</button>
+          data-q="List all recent circulars">Recent Circulars</button>
         <button type="button" class="quick-ask shrink-0 text-xs bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 rounded-full px-2.5 py-1 transition"
-          data-q="Show me the Half-Yearly exam circular copy">Show exam circular</button>
+          data-q="Show me the Half-Yearly exam circular">Exam Circular</button>
         <button type="button" class="quick-ask shrink-0 text-xs bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 rounded-full px-2.5 py-1 transition"
-          data-q="List all recent circulars">Recent circulars</button>
+          data-q="When is Maths Half-Yearly exam for Class 9?">Class 9 Maths?</button>
       </div>
 
       <!-- Messages -->
-      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-thin">
-        <!-- Populated by JS -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 scrollbar-thin">
+        <!-- populated by JS -->
       </div>
 
-      <!-- Input Bar with Mic -->
+      <!-- Input Bar -->
       <form id="chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
         <button id="btn-mic" type="button" title="Speak your question"
-          class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm transition shrink-0">
+          class="w-11 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-lg transition shrink-0 flex items-center justify-center">
           🎤
         </button>
         <input id="chat-input" type="text" autocomplete="off"
           placeholder="Ask about circulars, exam dates, or today's news..."
           class="flex-1 text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <button id="btn-send" type="submit"
-          class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition shadow-sm shrink-0">
+          class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-sm font-medium rounded-xl transition shadow-sm shrink-0">
           Send
         </button>
       </form>
-
     </section>
   </main>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
     Done!
   </div>
 
   <script>
     // =========================================================================
-    // 1. CONFIGURATION: Paste your deployed Apps Script Web App URL here
+    // 1. CONFIG – Your Apps Script Web App URL
     // =========================================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfSILaIfa-mtYfusCtSDSb2D2NOYL_gWnd-tTI2pLjWE5dbswQUrRgkE7XJ_vjTPed/exec"; // e.g. "https://script.google.com/macros/s/.../exec"
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfSILaIfa-mtYfusCtSDSb2D2NOYL_gWnd-tTI2pLjWE5dbswQUrRgkE7XJ_vjTPed/exec";
 
     // =========================================================================
-    // 2. APP STATE
+    // 2. STATE
     // =========================================================================
     const speechSupported = "speechSynthesis" in window;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
     const state = {
       voiceEnabled: speechSupported,
-      lang: "en", // "en" or "ta"
-      messages: [
-        {
-          role: "assistant",
-          text: "Hello! Ask me about any school circular, exam schedule, or today's news—or ask to see a specific circular copy.",
-          circulars: [],
-          source: "Ready"
-        }
-      ]
+      lang: "en",                 // "en" | "ta"
+      isListening: false,
+      isSending: false,
+      messages: []
     };
 
     // =========================================================================
-    // 3. VOICE OUTPUT (Text-to-Speech via window.speechSynthesis)
+    // 3. HELPERS
+    // =========================================================================
+    function showToast(msg, duration = 2400) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("opacity-0"), duration);
+    }
+
+    function getWelcomeMessage() {
+      return state.lang === "ta"
+        ? "வணக்கம்! பள்ளி சுற்றறிக்கைகள், தேர்வு அட்டவணை அல்லது இன்றைய செய்திகள் பற்றி கேளுங்கள்."
+        : "Hello! Ask me about any school circular, exam schedule, or today's news.";
+    }
+
+    // =========================================================================
+    // 4. TEXT-TO-SPEECH
     // =========================================================================
     function speakText(text) {
-      if (!speechSupported) return;
+      if (!speechSupported || !state.voiceEnabled) return;
       try {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = state.lang === "ta" ? "ta-IN" : "en-IN";
-        utterance.rate = 1.0;
-        window.speechSynthesis.speak(utterance);
-      } catch (err) {
-        // Ignore speech errors in restricted environments
-      }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.lang === "ta" ? "ta-IN" : "en-IN";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
     }
 
     function updateVoiceButtonUI() {
@@ -147,62 +169,91 @@
       const label = document.getElementById("voice-status-label");
 
       if (!speechSupported) {
-        btn.className = "px-3 py-1.5 text-xs font-medium rounded-lg border transition flex items-center gap-1.5 bg-slate-100 text-slate-500 border-slate-200";
+        btn.className = "px-3 py-1.5 text-xs font-medium rounded-lg border flex items-center gap-1.5 bg-slate-100 text-slate-500 border-slate-200";
         dot.className = "w-2 h-2 rounded-full bg-slate-400";
-        label.textContent = "Voice: Open in Browser";
+        label.textContent = "Voice: Not supported";
         return;
       }
 
       if (state.voiceEnabled) {
-        btn.className = "px-3 py-1.5 text-xs font-medium rounded-lg border transition flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border-emerald-200";
+        btn.className = "px-3 py-1.5 text-xs font-medium rounded-lg border flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border-emerald-200";
         dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        label.textContent = "Voice Reply: ON";
+        label.textContent = "Voice: ON";
       } else {
-        btn.className = "px-3 py-1.5 text-xs font-medium rounded-lg border transition flex items-center gap-1.5 bg-slate-100 text-slate-600 border-slate-200";
+        btn.className = "px-3 py-1.5 text-xs font-medium rounded-lg border flex items-center gap-1.5 bg-slate-100 text-slate-600 border-slate-200";
         dot.className = "w-2 h-2 rounded-full bg-slate-400";
-        label.textContent = "Voice Reply: OFF";
+        label.textContent = "Voice: OFF";
       }
     }
 
     // =========================================================================
-    // 4. VOICE INPUT (Speech-to-Text via SpeechRecognition)
+    // 5. SPEECH RECOGNITION (Microphone)
     // =========================================================================
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
+
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
-      recognition.lang = "en-IN";
+      recognition.continuous = false;
       recognition.interimResults = false;
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        document.getElementById("chat-input").value = transcript;
-        handleSend(transcript);
+      recognition.lang = "en-IN";
+
+      recognition.onstart = () => {
+        state.isListening = true;
+        document.getElementById("btn-mic").classList.add("listening");
+        document.getElementById("btn-mic").textContent = "⏹";
+        showToast("Listening... speak now");
       };
-      recognition.onerror = () => {
-        showToast("Could not hear microphone input. Please type your question.");
+
+      recognition.onend = () => {
+        state.isListening = false;
+        document.getElementById("btn-mic").classList.remove("listening");
+        document.getElementById("btn-mic").textContent = "🎤";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.trim();
+        if (transcript) {
+          document.getElementById("chat-input").value = transcript;
+          handleSend(transcript);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        state.isListening = false;
+        document.getElementById("btn-mic").classList.remove("listening");
+        document.getElementById("btn-mic").textContent = "🎤";
+        if (event.error !== "aborted") {
+          showToast("Could not hear you. Please try again or type.");
+        }
       };
     }
 
     document.getElementById("btn-mic").addEventListener("click", () => {
       if (!recognition) {
-        showToast("Voice input isn't supported in this preview—open in Chrome/Edge or type below.");
+        showToast("Voice input not supported in this browser. Please type.");
         return;
       }
+
+      if (state.isListening) {
+        recognition.stop();
+        return;
+      }
+
       try {
+        recognition.lang = state.lang === "ta" ? "ta-IN" : "en-IN";
         recognition.start();
-        showToast("Listening... speak your question.");
       } catch (e) {
-        showToast("Microphone is already active.");
+        showToast("Microphone already active or permission denied.");
       }
     });
 
     // =========================================================================
-    // 5. QUERY ENGINE (Calls Apps Script Backend)
+    // 6. BACKEND CALL
     // =========================================================================
     async function answerQuery(question) {
-      if (!APPS_SCRIPT_URL) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
         return {
-          text: "Set APPS_SCRIPT_URL in this HTML file to connect to your deployed Apps Script Web App.",
+          text: "Please set your Apps Script Web App URL in the HTML file.",
           circulars: [],
           source: "Setup needed"
         };
@@ -211,25 +262,28 @@
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
-          headers: { "Content-Type": "text/plain" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "ask",
             question,
             lang: state.lang
           })
         });
+
         const data = await res.json();
+
         if (!data.ok) {
-          throw new Error(data.error || "Backend error");
+          throw new Error(data.error || "Backend returned an error");
         }
+
         return {
-          text: data.answer || "No answer returned.",
+          text: data.answer || "No answer received.",
           circulars: Array.isArray(data.circulars) ? data.circulars : [],
-          source: "Incoming Circulars & News"
+          source: "Circulars & News"
         };
       } catch (err) {
         return {
-          text: `Connection error: ${err.message}`,
+          text: `Sorry, connection problem: ${err.message}`,
           circulars: [],
           source: "Error"
         };
@@ -237,43 +291,46 @@
     }
 
     // =========================================================================
-    // 6. CHAT UI & EVENTS
+    // 7. CHAT UI
     // =========================================================================
     const chatMessagesEl = document.getElementById("chat-messages");
 
     function renderMessages() {
       chatMessagesEl.innerHTML = "";
+
       state.messages.forEach((msg) => {
         const isUser = msg.role === "user";
         const wrap = document.createElement("div");
         wrap.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
 
+        // Bubble
         const bubble = document.createElement("div");
         bubble.className = isUser
-          ? "max-w-[85%] bg-indigo-600 text-white text-sm px-3.5 py-2.5 rounded-2xl rounded-br-sm shadow-sm"
-          : "max-w-[85%] bg-slate-100 text-slate-800 text-sm px-3.5 py-2.5 rounded-2xl rounded-bl-sm border border-slate-200 whitespace-pre-line";
+          ? "max-w-[85%] bg-indigo-600 text-white text-sm px-3.5 py-2.5 rounded-2xl rounded-br-md shadow-sm"
+          : "max-w-[85%] bg-slate-100 text-slate-800 text-sm px-3.5 py-2.5 rounded-2xl rounded-bl-md border border-slate-200 whitespace-pre-line";
         bubble.textContent = msg.text;
         wrap.appendChild(bubble);
 
-        // Render clickable circular copy links if returned by the backend
-        if (!isUser && msg.circulars && msg.circulars.length > 0) {
+        // Circular links
+        if (!isUser && msg.circulars?.length > 0) {
           const linksWrap = document.createElement("div");
-          linksWrap.className = "flex flex-wrap gap-1.5 mt-1.5";
+          linksWrap.className = "flex flex-wrap gap-1.5 mt-1.5 max-w-[85%]";
           msg.circulars.forEach((c) => {
             const a = document.createElement("a");
             a.href = c.url;
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.className = "inline-flex items-center gap-1 text-xs font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-lg transition";
-            a.textContent = `📄 Open: ${c.name}`;
+            a.innerHTML = `📄 ${c.name}`;
             linksWrap.appendChild(a);
           });
           wrap.appendChild(linksWrap);
         }
 
+        // Footer (source + speak)
         if (!isUser) {
           const footer = document.createElement("div");
-          footer.className = "flex items-center gap-2 mt-1 px-1";
+          footer.className = "flex items-center gap-3 mt-1 px-1";
 
           if (msg.source) {
             const src = document.createElement("span");
@@ -286,8 +343,8 @@
             const speakBtn = document.createElement("button");
             speakBtn.type = "button";
             speakBtn.className = "text-[11px] font-medium text-indigo-600 hover:text-indigo-800";
-            speakBtn.textContent = "🔊 Speak";
-            speakBtn.addEventListener("click", () => speakText(msg.text));
+            speakBtn.textContent = "🔊 Speak again";
+            speakBtn.onclick = () => speakText(msg.text);
             footer.appendChild(speakBtn);
           }
 
@@ -296,20 +353,47 @@
 
         chatMessagesEl.appendChild(wrap);
       });
+
       chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
     }
 
-    async function handleSend(text) {
-      const trimmed = text.trim();
-      if (!trimmed) return;
+    function showTypingIndicator() {
+      const wrap = document.createElement("div");
+      wrap.id = "typing-indicator";
+      wrap.className = "flex items-start";
+      wrap.innerHTML = `
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl rounded-bl-md px-4 py-3 text-sm text-slate-500">
+          <span class="inline-flex gap-1">
+            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay:0ms"></span>
+            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay:150ms"></span>
+            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay:300ms"></span>
+          </span>
+        </div>`;
+      chatMessagesEl.appendChild(wrap);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
 
+    function removeTypingIndicator() {
+      document.getElementById("typing-indicator")?.remove();
+    }
+
+    async function handleSend(text) {
+      const trimmed = (text || "").trim();
+      if (!trimmed || state.isSending) return;
+
+      state.isSending = true;
       const sendBtn = document.getElementById("btn-send");
       sendBtn.disabled = true;
 
+      // Add user message
       state.messages.push({ role: "user", text: trimmed });
       renderMessages();
+      showTypingIndicator();
 
+      // Call backend
       const res = await answerQuery(trimmed);
+
+      removeTypingIndicator();
       state.messages.push({
         role: "assistant",
         text: res.text,
@@ -317,6 +401,8 @@
         source: res.source
       });
       renderMessages();
+
+      state.isSending = false;
       sendBtn.disabled = false;
 
       if (state.voiceEnabled) {
@@ -324,6 +410,9 @@
       }
     }
 
+    // =========================================================================
+    // 8. EVENT LISTENERS
+    // =========================================================================
     document.getElementById("chat-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("chat-input");
@@ -333,44 +422,59 @@
     });
 
     document.querySelectorAll(".quick-ask").forEach((btn) => {
-      btn.addEventListener("click", () => handleSend(btn.getAttribute("data-q")));
+      btn.addEventListener("click", () => handleSend(btn.dataset.q));
     });
 
     document.getElementById("btn-toggle-voice").addEventListener("click", () => {
       if (!speechSupported) {
-        showToast("Browser speech is blocked in this preview—open the HTML file in Chrome or Edge.");
+        showToast("Speech not supported in this browser");
         return;
       }
       state.voiceEnabled = !state.voiceEnabled;
       if (!state.voiceEnabled) window.speechSynthesis.cancel();
       updateVoiceButtonUI();
+      showToast(state.voiceEnabled ? "Voice replies enabled" : "Voice replies disabled");
     });
 
     function setLanguage(lang) {
       state.lang = lang;
+
+      // Update recognition language
       if (recognition) {
         recognition.lang = lang === "ta" ? "ta-IN" : "en-IN";
       }
+
+      // Update button styles
       document.getElementById("btn-lang-en").className = lang === "en"
         ? "px-2.5 py-1 text-xs font-medium rounded-md transition bg-white text-slate-900 shadow-sm"
         : "px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900";
+
       document.getElementById("btn-lang-ta").className = lang === "ta"
         ? "px-2.5 py-1 text-xs font-medium rounded-md transition bg-white text-slate-900 shadow-sm"
         : "px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900";
-      showToast(lang === "ta" ? "Language: தமிழ் (ta-IN)" : "Language: English (en-IN)");
+
+      // Update welcome message if it's the only message
+      if (state.messages.length === 1 && state.messages[0].role === "assistant") {
+        state.messages[0].text = getWelcomeMessage();
+        renderMessages();
+      }
+
+      showToast(lang === "ta" ? "மொழி: தமிழ்" : "Language: English");
     }
 
     document.getElementById("btn-lang-en").addEventListener("click", () => setLanguage("en"));
     document.getElementById("btn-lang-ta").addEventListener("click", () => setLanguage("ta"));
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("opacity-0");
-      setTimeout(() => toast.classList.add("opacity-0"), 2400);
-    }
+    // =========================================================================
+    // 9. INIT
+    // =========================================================================
+    state.messages.push({
+      role: "assistant",
+      text: getWelcomeMessage(),
+      circulars: [],
+      source: "Ready"
+    });
 
-    // Initial render
     renderMessages();
     updateVoiceButtonUI();
   </script>
