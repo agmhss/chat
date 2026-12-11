@@ -1,0 +1,73 @@
+<!-- Paste this whole block in your HTML, just ABOVE </body> -->
+<script>
+  // Sends recent chat history, with a timeout and clearer errors
+  answerQuery = async function (question) {
+    const history = state.messages.slice(0, -1)
+      .filter(m => m.source !== "Ready" && m.source !== "Error")
+      .slice(-4).map(m => ({ role: m.role, content: m.text }));
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 90000);
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "ask", question, lang: state.lang, history }),
+        signal: ctrl.signal
+      });
+      let data;
+      try { data = await res.json(); }
+      catch (e) { throw new Error("No data from server. Check the deployment access is 'Anyone'."); }
+      if (!data.ok) throw new Error(data.error);
+      return { text: data.answer, circulars: data.circulars || [], source: "Circulars & News" };
+    } catch (err) {
+      const msg = err.name === "AbortError" ? "The server took too long. Please try again." : err.message;
+      return { text: msg, circulars: [], source: "Error" };
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  // Picks a Tamil or Indian English voice if the device has one
+  speakText = function (text) {
+    if (!speechSupported || !state.voiceEnabled) return;
+    speechSynthesis.cancel();
+    const lang = state.lang === "ta" ? "ta" : "en";
+    const voices = speechSynthesis.getVoices();
+    const voice = voices.find(v => v.lang.replace("_", "-") === lang + "-IN")
+      || voices.find(v => v.lang.startsWith(lang));
+    if (lang === "ta" && voices.length && !voice) showToast("இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை");
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang + "-IN";
+    if (voice) u.voice = voice;
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  };
+
+  // Stop talking when the mic is tapped
+  document.getElementById("btn-mic").addEventListener("click", () => {
+    if (speechSupported) speechSynthesis.cancel();
+  });
+
+  // Do not lose a typed question while the previous one is loading
+  document.getElementById("chat-form").addEventListener("submit", e => {
+    if (state.isSending) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+  // Tamil quick-ask buttons
+  const chips = [...document.querySelectorAll(".quick-ask")];
+  const chipsEn = chips.map(b => [b.textContent, b.dataset.q]);
+  const chipsTa = [
+    ["இன்றைய செய்தி", "இன்றைய செய்தி என்ன?"],
+    ["சுற்றறிக்கைகள்", "சமீபத்திய சுற்றறிக்கைகளைக் காட்டு"],
+    ["தேர்வுச் சுற்றறிக்கை", "அரையாண்டுத் தேர்வுச் சுற்றறிக்கையைக் காட்டு"],
+    ["9ஆம் வகுப்புக் கணிதம்?", "9ஆம் வகுப்புக் கணித அரையாண்டுத் தேர்வு எப்போது?"]
+  ];
+  ["btn-lang-en", "btn-lang-ta"].forEach(id =>
+    document.getElementById(id).addEventListener("click", () => {
+      const ta = state.lang === "ta";
+      chips.forEach((b, i) => [b.textContent, b.dataset.q] = (ta ? chipsTa : chipsEn)[i]);
+      document.getElementById("chat-input").placeholder = ta
+        ? "சுற்றறிக்கை, தேர்வு அல்லது செய்தி பற்றிக் கேளுங்கள்..."
+        : "Ask about circulars, exam dates, or today's news...";
+    }));
+</script>
