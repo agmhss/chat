@@ -111,6 +111,39 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
     Done!
   </div>
+  <button type="button" id="btnDailyNews">Daily Student News</button>
+<button type="button" id="btnTnNews">Tamil Nadu News</button>
+<button type="button" id="btnSportsNews">Sports News</button>
+
+<script>
+  async function askStudentNews(questionText) {
+    const lang = (typeof currentLang !== "undefined" && currentLang === "ta") ? "ta" : "en";
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "ask",
+        question: questionText,
+        lang: lang,
+        history: []
+      })
+    });
+    const data = await res.json();
+    if (data && data.ok && data.answer) {
+      if (typeof showAnswer === "function") showAnswer(data.answer);
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(data.answer);
+        utter.lang = lang === "ta" ? "ta-IN" : "en-IN";
+        window.speechSynthesis.speak(utter);
+      }
+    }
+  }
+
+  document.getElementById("btnDailyNews")?.addEventListener("click", () => askStudentNews("today daily student news"));
+  document.getElementById("btnTnNews")?.addEventListener("click", () => askStudentNews("tamil nadu news"));
+  document.getElementById("btnSportsNews")?.addEventListener("click", () => askStudentNews("sports news"));
+</script>
 
   <script>
     // =========================================================================
