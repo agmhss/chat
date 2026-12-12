@@ -249,7 +249,7 @@
         <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition"
           data-q="Show me the Half-Yearly exam circular">📝 Exam Circular</button>
         <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition"
-          data-q="When is Maths Half-Yearly exam for Class 9?">➗ Class 9 Maths?</button>
+          data-q="When is the half-yearly maths exam for Class 9?"> Class 9 Math Exam Date?</button>
       </div>
 
       <!-- Scrollable Messages Area -->
@@ -668,9 +668,16 @@
         };
       }
 
-      const history = state.messages.slice(0, -1)
-        .filter(m => m.source !== "Ready" && m.source !== "Error")
-        .slice(-4).map(m => ({ role: m.role, content: m.text }));
+      // Send previous USER questions only.
+// Never send previous AI answers as factual context.
+const history = state.messages
+  .slice(0, -1)
+  .filter(m => m.role === "user")
+  .slice(-4)
+  .map(m => ({
+    role: "user",
+    content: m.text
+  }));
 
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 90000);
