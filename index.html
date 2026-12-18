@@ -438,19 +438,16 @@
       }
     }
 
-    function renderNewsReaderCard(text, lang) {
+        function renderNewsReaderCard(text, lang) {
       const card = document.getElementById("news-reader-card");
       const scrollEl = document.getElementById("news-reader-scroll");
       const titleEl = document.getElementById("news-reader-title");
-      const vocabHeading = document.getElementById("news-vocab-heading");
-      const vocabListEl = document.getElementById("news-vocab-list");
 
       const isTa = lang === "ta";
       const items = splitNewsIntoItems(text);
       state.currentNewsDigest = text;
 
       titleEl.textContent = isTa ? "இன்றைய மாணவர் செய்திகள்" : "Today's Student News";
-      vocabHeading.textContent = isTa ? "முக்கியச் சொற்கள் & ஆங்கிலப் பொருள் (5)" : "Key Words & Tamil Meanings (5)";
 
       scrollEl.innerHTML = "";
       items.forEach((line, idx) => {
@@ -459,14 +456,6 @@
         el.dataset.sentenceIndex = String(idx);
         el.textContent = line;
         scrollEl.appendChild(el);
-      });
-
-      vocabListEl.innerHTML = "";
-      buildVocabularyList(text, lang).forEach(entry => {
-        const chip = document.createElement("span");
-        chip.className = "inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200";
-        chip.innerHTML = `<span>${entry.word}</span><span class="text-indigo-400">—</span><span class="text-emerald-800">${entry.meaning}</span>`;
-        vocabListEl.appendChild(chip);
       });
 
       card.classList.remove("hidden");
