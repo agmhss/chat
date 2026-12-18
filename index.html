@@ -223,11 +223,6 @@
         </div>
 
         <div id="news-reader-scroll" class="flex-1 overflow-y-auto px-3 py-2 space-y-2 scrollbar-thin"></div>
-
-        <div id="news-vocab-box" class="px-3 py-1.5 bg-white/95 border-t border-emerald-200 shrink-0">
-          <div id="news-vocab-heading" class="text-[11px] font-extrabold text-indigo-900 mb-1">Key Words & Meanings</div>
-          <div id="news-vocab-list" class="flex flex-wrap gap-1.5"></div>
-        </div>
       </div>
 
       <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto px-3 py-2.5 space-y-2.5 scrollbar-thin bg-[radial-gradient(#e0e7ff_1px,transparent_1px)] [background-size:16px_16px]"></div>
@@ -257,17 +252,6 @@
       { en: "Learning is a treasure that will follow its owner everywhere.", ta: "கற்றல் என்பது எங்கு சென்றாலும் உங்களைப் பின்தொடரும் செல்வம்.", author: "Chinese Proverb" },
       { en: "Small steps every day lead to big achievements over time.", ta: "தினமும் எடுத்து வைக்கும் சிறிய அடிகளே காலப்போக்கில் பெரிய வெற்றிகளாகும்.", author: "School Voice Buddy" },
       { en: "Curiosity is the spark that turns a simple question into a discovery.", ta: "ஆர்வமே ஒரு எளிய கேள்வியைக் கூட புதிய கண்டுபிடிப்பாக மாற்றும்.", author: "School Voice Buddy" }
-    ];
-
-    const VOCAB_PAIRS = [
-      { en: "initiative", ta: "முயற்சி" },
-      { en: "innovation", ta: "புதுமை" },
-      { en: "discovery", ta: "கண்டுபிடிப்பு" },
-      { en: "environment", ta: "சுற்றுச்சூழல்" },
-      { en: "scholarship", ta: "உதவித்தொகை" },
-      { en: "achievement", ta: "சாதனை" },
-      { en: "teamwork", ta: "குழுப்பணி" },
-      { en: "science", ta: "அறிவியல்" }
     ];
 
     const state = {
@@ -434,16 +418,6 @@
 
     function cleanForTamilTTS(line) {
       return String(line || "").replace(/^\d{1,2}\.\s*/, "").replace(/\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim();
-    }
-
-    function buildVocabularyList(text, lang) {
-      const isTa = lang === "ta";
-      const hay = String(text || "").toLowerCase();
-      const matched = VOCAB_PAIRS.filter(p => hay.includes(isTa ? p.ta : p.en.toLowerCase()));
-      for (let i = 0; i < VOCAB_PAIRS.length && matched.length < 5; i++) {
-        if (!matched.includes(VOCAB_PAIRS[i])) matched.push(VOCAB_PAIRS[i]);
-      }
-      return matched.slice(0, 5).map(p => isTa ? { word: p.ta, meaning: p.en } : { word: p.en, meaning: p.ta });
     }
 
     function setNewsCardFullMode(full) {
