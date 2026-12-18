@@ -195,6 +195,10 @@
   <!-- Adjusted Face Card: keeps avatar centered & larger without pushing News/Chat off-screen -->
   <aside class="md:col-span-4 bg-white/95 rounded-2xl sm:rounded-3xl border-2 border-indigo-100 shadow-sm px-3 py-2 sm:p-4 flex flex-col items-center justify-between gap-1.5 max-h-[38vh] md:max-h-none shrink-0 md:shrink">
     <div class="w-full flex items-center justify-center">
+<main class="flex-1 min-h-0 max-w-5xl w-full mx-auto px-2 sm:px-4 py-1.5 sm:py-3 flex flex-col md:grid md:grid-cols-12 gap-1.5 sm:gap-4">
+  <!-- Single Centered Face Card -->
+  <aside class="md:col-span-4 bg-white/95 rounded-2xl sm:rounded-3xl border-2 border-indigo-100 shadow-sm px-3 py-2 sm:p-4 flex flex-col items-center justify-between gap-1.5 max-h-[38vh] md:max-h-none shrink-0 md:shrink">
+    <div class="w-full flex items-center justify-center">
       <span id="avatar-badge" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
         <span id="avatar-dot" class="w-2 h-2 rounded-full bg-indigo-500"></span>
         <span id="avatar-state-text">Ready ✨</span>
@@ -211,7 +215,40 @@
     <div class="relative flex items-center justify-center">
       <div id="avatar-speaking-ring" class="hidden speaking-ring absolute w-28 h-28 sm:w-44 sm:h-44 rounded-full bg-amber-300/40 pointer-events-none"></div>
       <div id="avatar-motion-wrap" class="avatar-idle relative w-24 h-24 sm:w-40 sm:h-40 rounded-3xl bg-gradient-to-b from-sky-100 via-indigo-50 to-amber-50 border-2 border-indigo-200 flex items-center justify-center shadow-inner overflow-hidden">
-        <!-- keep your existing #school-avatar-svg here -->
+        <svg id="school-avatar-svg" viewBox="0 0 180 180" class="w-24 h-24 sm:w-40 sm:h-40" aria-label="School Assistant Avatar">
+          <path d="M28 168 C32 132, 60 118, 90 118 C120 118, 148 132, 152 168 Z" fill="#4f46e5" />
+          <polygon points="75,118 90,146 105,118" fill="#ffffff" />
+          <polygon points="87,125 93,125 95,155 90,163 85,155" fill="#f59e0b" />
+          <rect x="78" y="100" width="24" height="22" rx="10" fill="#eab38a" />
+          <ellipse cx="47" cy="76" rx="7" ry="11" fill="#e2a679" />
+          <ellipse cx="133" cy="76" rx="7" ry="11" fill="#e2a679" />
+          <rect x="52" y="34" width="76" height="74" rx="34" fill="#f3be94" />
+          <path d="M51 64 C50 32, 72 22, 92 22 C116 22, 130 34, 129 64 C122 47, 108 42, 90 42 C72 42, 58 48, 51 64 Z" fill="#1e293b" />
+          <g stroke="#312e81" stroke-width="2.6" fill="rgba(255,255,255,0.3)">
+            <rect x="61" y="64" width="24" height="16" rx="6" />
+            <rect x="95" y="64" width="24" height="16" rx="6" />
+            <line x1="85" y1="72" x2="95" y2="72" />
+          </g>
+          <g id="avatar-eyes">
+            <circle id="eye-left" cx="73" cy="72" r="3.8" fill="#0f172a" />
+            <circle id="eye-right" cx="107" cy="72" r="3.8" fill="#0f172a" />
+            <circle cx="74.4" cy="70.6" r="1.4" fill="#ffffff" />
+            <circle cx="108.4" cy="70.6" r="1.4" fill="#ffffff" />
+          </g>
+          <path id="brow-left" d="M64 59 Q73 55 82 59" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <path id="brow-right" d="M98 59 Q107 55 116 59" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <ellipse cx="64" cy="86" rx="6.5" ry="4" fill="#fb7185" opacity="0.55" />
+          <ellipse cx="116" cy="86" rx="6.5" ry="4" fill="#fb7185" opacity="0.55" />
+          <g id="avatar-mouth-group">
+            <path id="mouth-closed" d="M78 93 Q90 101 102 93" stroke="#9f1239" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <ellipse id="mouth-small" cx="90" cy="94" rx="5.5" ry="4.5" fill="#be123c" stroke="#881337" stroke-width="1.5" style="display:none;" />
+            <path id="mouth-mid" d="M79 92 Q90 104 101 92 Z" fill="#be123c" stroke="#881337" stroke-width="1.5" style="display:none;" />
+            <g id="mouth-open" style="display:none;">
+              <ellipse cx="90" cy="94.5" rx="9" ry="7.5" fill="#881337" />
+              <path d="M83 97 Q90 93 97 97 Q90 101 83 97 Z" fill="#fb7185" />
+            </g>
+          </g>
+        </svg>
       </div>
     </div>
 
@@ -234,48 +271,49 @@
     </div>
   </aside>
 
-    <!-- Main Chat & News Reader Card -->
-    <section id="chat-section" class="md:col-span-8 flex-1 min-h-0 bg-white rounded-2xl sm:rounded-3xl border-2 border-indigo-100 shadow-sm flex flex-col overflow-hidden">
-      <div class="px-2.5 py-1.5 bg-gradient-to-r from-indigo-50/80 via-sky-50/80 to-amber-50/80 border-b border-indigo-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <span class="text-[10px] font-extrabold text-indigo-500 uppercase tracking-wider shrink-0">Try:</span>
-        <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="What is today's news?">🌟 Today's News</button>
-        <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="List all recent circulars">📋 Circulars</button>
-        <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="Show me the Half-Yearly exam circular">📝 Exam Circular</button>
-        <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="When is the half-yearly maths exam for Class 9?">➗ Class 9 Math Exam Date?</button>
-      </div>
+  <!-- Main Chat & News Reader Card -->
+  <section id="chat-section" class="md:col-span-8 flex-1 min-h-0 bg-white rounded-2xl sm:rounded-3xl border-2 border-indigo-100 shadow-sm flex flex-col overflow-hidden">
+    <div class="px-2.5 py-1.5 bg-gradient-to-r from-indigo-50/80 via-sky-50/80 to-amber-50/80 border-b border-indigo-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+      <span class="text-[10px] font-extrabold text-indigo-500 uppercase tracking-wider shrink-0">Try:</span>
+      <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="What is today's news?">🌟 Today's News</button>
+      <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="List all recent circulars">📋 Circulars</button>
+      <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="Show me the Half-Yearly exam circular">📝 Exam Circular</button>
+      <button type="button" class="quick-ask shrink-0 min-h-[28px] text-[11px] sm:text-xs font-bold bg-white hover:bg-amber-50 text-indigo-900 border border-indigo-200 rounded-full px-2.5 py-0.5 shadow-2xs transition" data-q="When is the half-yearly maths exam for Class 9?">➗ Class 9 Math Exam Date?</button>
+    </div>
 
-      <!-- Compact/Full News Reader Card -->
-      <div id="news-reader-card" class="hidden mx-2.5 mt-2 rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 overflow-hidden shrink-0 max-h-[34%] flex flex-col transition-all">
-        <div class="px-3 py-1.5 bg-emerald-100/90 border-b border-emerald-200 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-sm">📰</span>
-            <span id="news-reader-title" class="text-xs sm:text-sm font-extrabold text-emerald-950 truncate">Today's Student News</span>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-read-news-again" type="button" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300">🔊 Read</button>
-            <button id="btn-expand-news-card" type="button" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-300">⛶ Full</button>
-            <button id="btn-close-news-card" type="button" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-white hover:bg-rose-50 text-slate-700 border border-slate-300">✕</button>
-          </div>
+    <!-- Compact/Full News Reader Card -->
+    <div id="news-reader-card" class="hidden mx-2.5 mt-2 rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 overflow-hidden shrink-0 max-h-[34%] flex flex-col transition-all">
+      <div class="px-3 py-1.5 bg-emerald-100/90 border-b border-emerald-200 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm">📰</span>
+          <span id="news-reader-title" class="text-xs sm:text-sm font-extrabold text-emerald-950 truncate">Today's Student News</span>
         </div>
-
-        <div id="news-reader-scroll" class="flex-1 overflow-y-auto px-3 py-2 space-y-2 scrollbar-thin"></div>
-
-        <div id="news-vocab-box" class="px-3 py-1.5 bg-white/95 border-t border-emerald-200 shrink-0">
-          <div id="news-vocab-heading" class="text-[11px] font-extrabold text-indigo-900 mb-1">Key Words & Meanings</div>
-          <div id="news-vocab-list" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-read-news-again" type="button" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300">🔊 Read</button>
+          <button id="btn-expand-news-card" type="button" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-300">⛶ Full</button>
+          <button id="btn-close-news-card" type="button" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-white hover:bg-rose-50 text-slate-700 border border-slate-300">✕</button>
         </div>
       </div>
 
-      <!-- Messages Area -->
-      <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto px-3 py-2.5 space-y-2.5 scrollbar-thin bg-[radial-gradient(#e0e7ff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <div id="news-reader-scroll" class="flex-1 overflow-y-auto px-3 py-2 space-y-2 scrollbar-thin"></div>
 
-      <form id="chat-form" class="p-2 sm:p-2.5 bg-gradient-to-r from-indigo-50 via-white to-sky-50 border-t-2 border-indigo-100 flex items-center gap-2 shrink-0">
-        <button id="btn-mic" type="button" title="Tap to Speak" class="w-12 h-12 rounded-2xl border-b-4 border-indigo-700 bg-gradient-to-br from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white text-xl shadow-md transition shrink-0 flex items-center justify-center active:translate-y-0.5">🎤</button>
-        <input id="chat-input" type="text" autocomplete="off" placeholder="Tap 🎤 to speak or type here..." class="flex-1 min-w-0 h-11 text-xs sm:text-sm font-semibold px-3 rounded-2xl border-2 border-indigo-200 bg-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 placeholder:text-slate-400" />
-        <button id="btn-send" type="submit" class="px-3.5 sm:px-4 h-11 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-300 text-white text-xs sm:text-sm font-extrabold rounded-2xl border-b-4 border-emerald-700 transition shadow-sm shrink-0 active:translate-y-0.5">Ask 🚀</button>
-      </form>
-    </section>
-  </main>
+      <div id="news-vocab-box" class="px-3 py-1.5 bg-white/95 border-t border-emerald-200 shrink-0">
+        <div id="news-vocab-heading" class="text-[11px] font-extrabold text-indigo-900 mb-1">Key Words & Meanings</div>
+        <div id="news-vocab-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto px-3 py-2.5 space-y-2.5 scrollbar-thin bg-[radial-gradient(#e0e7ff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+    <form id="chat-form" class="p-2 sm:p-2.5 bg-gradient-to-r from-indigo-50 via-white to-sky-50 border-t-2 border-indigo-100 flex items-center gap-2 shrink-0">
+      <button id="btn-mic" type="button" title="Tap to Speak" class="w-12 h-12 rounded-2xl border-b-4 border-indigo-700 bg-gradient-to-br from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white text-xl shadow-md transition shrink-0 flex items-center justify-center active:translate-y-0.5">🎤</button>
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Tap 🎤 to speak or type here..." class="flex-1 min-w-0 h-11 text-xs sm:text-sm font-semibold px-3 rounded-2xl border-2 border-indigo-200 bg-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 placeholder:text-slate-400" />
+      <button id="btn-send" type="submit" class="px-3.5 sm:px-4 h-11 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-300 text-white text-xs sm:text-sm font-extrabold rounded-2xl border-b-4 border-emerald-700 transition shadow-sm shrink-0 active:translate-y-0.5">Ask 🚀</button>
+    </form>
+  </section>
+</main>
+
 
   <footer class="shrink-0 text-center py-1 bg-white/80 border-t border-indigo-100 text-[9px] sm:text-[10px] font-bold text-indigo-500 tracking-wide">
     Designed by Thiraviya Kumar G
