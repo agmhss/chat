@@ -1205,7 +1205,8 @@
     }
 
     function splitNewsIntoItems(text) {
-      const clean = String(text || "").replace(/https?:\/\/\S+/g, "").replace(/[*#_`~]/g, "").replace(//g, "").trim();
+      const clean = String(text || "").replace(/https?:\/\/\S+/g, "").replace(/[*#_`~]/g, "").replace(/
+/g, "").trim();
       const numbered = clean.split(/(?=(?:^|\s)\d{1,2}\.\s+)/).map(s => s.trim()).filter(Boolean);
       const rawLines = numbered.length > 1 ? numbered : clean.split(/
 +/).map(s => s.trim()).filter(Boolean);
